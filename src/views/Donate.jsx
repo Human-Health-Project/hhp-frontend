@@ -33,7 +33,7 @@ export default function DonatePage() {
 
   useEffect(() => {
     const sessionId = new URLSearchParams(window.location.search).get("session_id");
-    if (!sessionId) return;
+    if (!sessionId || !apiUrl) return;
 
     let active = true;
     setConfirmation({ status: "checking" });
@@ -51,7 +51,7 @@ export default function DonatePage() {
       });
 
     return () => { active = false; };
-  }, []);
+  }, [apiUrl]);
 
   const fetchClientSecret = useCallback(async () => {
     const response = await fetch(`${apiUrl}/donations/checkout-session`, {
@@ -100,7 +100,7 @@ export default function DonatePage() {
           <button type="button" onClick={() => { window.history.replaceState({}, "", "/donate"); setConfirmation(null); }} className="mt-5 font-semibold text-[#135E96] hover:underline">Make another donation</button>
         </div>}
         {confirmation?.status === "error" && <div role="alert" className="mb-4 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
-          We could not verify this donation. No success has been recorded on this page. Please retry or contact us if Stripe charged your test card.
+          We could not automatically verify this donation on this page. If Stripe has confirmed your payment by email, your donation was received. Please contact us only if you need assistance.
         </div>}
         {confirmation?.status !== "checking" && confirmation?.status !== "complete" && !checkoutDonation && <form onSubmit={startCheckout} className="space-y-4">
           <fieldset>
