@@ -36,7 +36,7 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <head>
+      <body>
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
           strategy="afterInteractive"
@@ -49,8 +49,6 @@ export default function RootLayout({ children }) {
             gtag('config', '${gaMeasurementId}');
           `}
         </Script>
-      </head>
-      <body>
         <Providers>
           <div className="app">
             <Header />
