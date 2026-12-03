@@ -4,9 +4,11 @@ import "../styles/global.css";
 import Header from "../layout/Header";
 import Footer from "../layout/Footer";
 import Providers from "./providers";
+import Script from "next/script";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ||
   "https://humanhealthproject.org";
+const gaMeasurementId = "G-00YMG94VV3";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -34,6 +36,20 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
+      <head>
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${gaMeasurementId}');
+          `}
+        </Script>
+      </head>
       <body>
         <Providers>
           <div className="app">
