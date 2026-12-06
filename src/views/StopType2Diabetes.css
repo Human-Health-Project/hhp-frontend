@@ -297,17 +297,18 @@ select.std2d-input {
   cursor: not-allowed;
 }
 
-.std2d-formMessage {
+/* Scoped under .std2d-page so these beat the page-wide ".std2d-page p" text colour */
+.std2d-page .std2d-formMessage {
   margin: 14px 0 0;
   font-size: 15px;
   line-height: 1.4;
 }
 
-.std2d-formMessage--success {
+.std2d-page .std2d-formMessage--success {
   color: #1a7f37;
 }
 
-.std2d-formMessage--error {
+.std2d-page .std2d-formMessage--error {
   color: #c00;
 }
 
