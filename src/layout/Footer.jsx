@@ -3,7 +3,7 @@
 // src/layout/Footer.jsx
 import Link from "next/link";
 import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts";
-import { FaFacebookF, FaLinkedinIn, FaInstagram } from "react-icons/fa";
+import { FaFacebookF, FaLinkedinIn, FaInstagram, FaYoutube } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import "./Footer.css";
 
@@ -156,6 +156,17 @@ export default function Footer() {
               aria-label="LinkedIn"
             >
               <FaLinkedinIn />
+            </a>
+
+            <a
+              href="https://www.youtube.com/channel/UCWkqwuQ8ei8aG0e_MSQMn5w"
+              target="_blank"
+              rel="noreferrer"
+              className="hhpSocialBtn hhpSocialYt"
+              title="YouTube"
+              aria-label="YouTube"
+            >
+              <FaYoutube />
             </a>
           </div>
 
