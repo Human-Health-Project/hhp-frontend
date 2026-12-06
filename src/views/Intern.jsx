@@ -17,7 +17,7 @@ export default function Intern() {
   const howToApplyTitle = "How to Apply";
   const howToApplyText = "Applications for HHP internships are handled through Idealist. Browse our current opportunities and apply there.";
   const idealistUrl = "https://www.idealist.org/en/nonprofit/c1c1d9c63442410383c781f1c92afc7c-human-health-project-los-angeles#opportunities";
-  const idealistButtonText = "View Internships on Idealist";
+  const idealistButtonText = "Apply";
 
   return (
     <div style={styles.pageWrapper}>
@@ -51,7 +51,7 @@ export default function Intern() {
             href={idealistUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${idealistButtonText} (opens in a new tab)`}
+            aria-label="Apply on Idealist (opens in a new tab)"
             style={styles.applyButton}
           >
             {idealistButtonText}
@@ -147,8 +147,8 @@ const styles = {
     display: 'inline-block',
     backgroundColor: '#0077CC',
     color: '#fff',
-    padding: '12px 28px',
-    fontSize: '16px',
+    padding: '10px 18px',
+    fontSize: '15px',
     fontWeight: '600',
     borderRadius: '4px',
     textDecoration: 'none',
