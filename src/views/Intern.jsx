@@ -1,19 +1,9 @@
 "use client";
 
-import React, { useState } from 'react';
+import React from 'react';
 import ProgramsGrid from '../components/Programs';
-import { api } from '../services/api';
 
 export default function Intern() {
-  const [formData, setFormData] = useState({
-    fullName: '',
-    email: '',
-    areasOfInterest: [],
-    googleFormFilled: false,
-    professionalSummary: '',
-  });
-  const [submitState, setSubmitState] = useState({ status: 'idle', message: '' });
-
   const heroTitle = "Intern with HHP";
 
   const internshipDetailsTitle = "Internship Details";
@@ -25,78 +15,9 @@ export default function Intern() {
   ];
 
   const howToApplyTitle = "How to Apply";
-  const howToApplySteps = [
-    "Choose an area that interests you",
-    "Write a short professional summary (200-300 words) about why you'd be a great fit",
-    "Fill the Q&A form for your application to be processed",
-    "Attach your Resume",
-  ];
-
-  const fullNameLabel = "Full Name";
-  const emailLabel = "Email";
-  const areasOfInterestLabel = "Areas of Interest";
-  const checkboxesLabel = "Application Confirmation";
-  const googleFormCheckboxLabel = "I have filled out the Google Form mentioned above";
-  const professionalSummaryLabel = "Please provide a professional summary and how you are a good fit for HHP (Limit your summary to 200-300 words)";
-  const formLinkText = "For your application to be processed, complete the Q&A in this form";
-  const formLinkLabel = "link";
-  const submitButtonText = "Submit";
-
-  const areasOfInterestOptions = [
-    "Business Analysis",
-    "Graphic Designer",
-    "Human Resources Assistant",
-    "Laravel Developer",
-    "Product Analysis",
-    "Social Media Intern",
-    "Software Quality Assurance Analyst",
-    "System Administrator",
-    "Technical Project Manager",
-    "UX/UI",
-  ];
-
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleCheckboxChange = (option) => {
-    setFormData((prev) => {
-      const areas = prev.areasOfInterest.includes(option)
-        ? prev.areasOfInterest.filter((item) => item !== option)
-        : [...prev.areasOfInterest, option];
-      return { ...prev, areasOfInterest: areas };
-    });
-  };
-
-  const handleGoogleFormCheckbox = () => {
-    setFormData((prev) => ({ ...prev, googleFormFilled: !prev.googleFormFilled }));
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setSubmitState({ status: 'loading', message: '' });
-
-    try {
-      await api.applyForInternship(formData);
-      setFormData({
-        fullName: '',
-        email: '',
-        areasOfInterest: [],
-        googleFormFilled: false,
-        professionalSummary: '',
-      });
-      setSubmitState({
-        status: 'success',
-        message: "Thanks — your application has been submitted. We'll be in touch.",
-      });
-    } catch (error) {
-      setSubmitState({
-        status: 'error',
-        message: error?.message || 'Something went wrong submitting your application. Please try again.',
-      });
-    }
-  };
+  const howToApplyText = "Applications for HHP internships are handled through Idealist. Browse our current opportunities and apply there.";
+  const idealistUrl = "https://www.idealist.org/en/nonprofit/c1c1d9c63442410383c781f1c92afc7c-human-health-project-los-angeles#opportunities";
+  const idealistButtonText = "Apply";
 
   return (
     <div style={styles.pageWrapper}>
@@ -125,116 +46,17 @@ export default function Intern() {
 
         <section style={styles.section}>
           <h2 style={styles.sectionTitle}>{howToApplyTitle}</h2>
-          <ul style={styles.stepsList}>
-            {howToApplySteps.map((step, index) => (
-              <li key={index} style={styles.stepItem}>{step}</li>
-            ))}
-          </ul>
-        </section>
-
-        <form onSubmit={handleSubmit} style={styles.form}>
-          <div style={styles.formGroup}>
-            <label style={styles.label}>
-              {fullNameLabel} <span style={styles.required}>*</span>
-            </label>
-            <input
-              type="text"
-              name="fullName"
-              value={formData.fullName}
-              onChange={handleInputChange}
-              style={styles.input}
-              required
-            />
-          </div>
-
-          <div style={styles.formGroup}>
-            <label style={styles.label}>
-              {emailLabel} <span style={styles.required}>*</span>
-            </label>
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleInputChange}
-              style={styles.input}
-              required
-            />
-          </div>
-
-          <div style={styles.formGroup}>
-            <label style={styles.label}>
-              {areasOfInterestLabel} <span style={styles.required}>*</span>
-            </label>
-            <div style={styles.checkboxGroup}>
-              {areasOfInterestOptions.map((option, index) => (
-                <label key={index} style={styles.checkboxLabel}>
-                  <input
-                    type="checkbox"
-                    checked={formData.areasOfInterest.includes(option)}
-                    onChange={() => handleCheckboxChange(option)}
-                    style={styles.checkbox}
-                  />
-                  {option}
-                </label>
-              ))}
-            </div>
-          </div>
-
-          {/* Form Link */}
-          <p style={styles.formLinkText}>
-            {formLinkText}{' '}
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLSciGuQGvSdq8wcqdFu6TwOtT0JDY1sdX8DnsDTlSuQcKE-r8g/viewform" style={styles.link}>{formLinkLabel}</a>
-          </p>
-
-          {/* Google Form Checkbox */}
-          <div style={styles.formGroup}>
-            <label style={styles.label}>
-              {checkboxesLabel} <span style={styles.required}>*</span>
-            </label>
-            <label style={styles.checkboxLabel}>
-              <input
-                type="checkbox"
-                checked={formData.googleFormFilled}
-                onChange={handleGoogleFormCheckbox}
-                style={styles.checkbox}
-              />
-              {googleFormCheckboxLabel}
-            </label>
-          </div>
-
-          {/* Professional Summary */}
-          <div style={styles.formGroup}>
-            <label style={styles.label}>
-              {professionalSummaryLabel} <span style={styles.required}>*</span>
-            </label>
-            <textarea
-              name="professionalSummary"
-              value={formData.professionalSummary}
-              onChange={handleInputChange}
-              style={styles.textarea}
-              rows={6}
-              required
-            />
-          </div>
-
-          {submitState.message && (
-            <p
-              style={submitState.status === 'error' ? styles.formErrorMessage : styles.formSuccessMessage}
-              role={submitState.status === 'error' ? 'alert' : 'status'}
-            >
-              {submitState.message}
-            </p>
-          )}
-
-          {/* Submit Button */}
-          <button
-            type="submit"
-            style={styles.submitButton}
-            disabled={submitState.status === 'loading'}
+          <p style={styles.applyText}>{howToApplyText}</p>
+          <a
+            href={idealistUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Apply on Idealist (opens in a new tab)"
+            style={styles.applyButton}
           >
-            {submitState.status === 'loading' ? 'Submitting...' : submitButtonText}
-          </button>
-        </form>
+            {idealistButtonText}
+          </a>
+        </section>
 
         <ProgramsGrid />
       </div>
@@ -315,108 +137,21 @@ const styles = {
     textDecoration: 'underline',
   },
 
-  // Steps List
-  stepsList: {
-    listStyle: 'disc',
-    paddingLeft: '25px',
-    margin: 0,
-  },
-  stepItem: {
-    fontSize: '16px',
-    color: '#444',
-    marginBottom: '6px',
-  },
-
-  // Form
-  form: {
-    marginTop: '30px',
-  },
-  formGroup: {
-    marginBottom: '20px',
-  },
-  label: {
-    display: 'block',
-    fontSize: '16px',
-    fontWeight: '400',
-    color: '#333',
-    marginBottom: '8px',
-  },
-  required: {
-    color: '#c00',
-  },
-  input: {
-    width: '100%',
-    padding: '10px 0',
-    fontSize: '16px',
-    border: 'none',
-    borderBottom: '1px solid #999',
-    outline: 'none',
-    backgroundColor: 'transparent',
-    boxSizing: 'border-box',
-  },
-  textarea: {
-    width: '100%',
-    padding: '12px',
-    fontSize: '16px',
-    border: '1px solid #ccc',
-    borderRadius: '4px',
-    outline: 'none',
-    resize: 'vertical',
-    boxSizing: 'border-box',
-    fontFamily: 'inherit',
-  },
-
-  // Checkboxes
-  checkboxGroup: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '8px',
-  },
-  checkboxLabel: {
-    display: 'flex',
-    alignItems: 'center',
-    fontSize: '16px',
-    color: '#444',
-    cursor: 'pointer',
-  },
-  checkbox: {
-    marginRight: '10px',
-    width: '16px',
-    height: '16px',
-  },
-
-  // Form Link
-  formLinkText: {
+  // How to Apply
+  applyText: {
     fontSize: '16px',
     color: '#444',
     marginBottom: '20px',
   },
-  link: {
-    color: '#c00',
-    textDecoration: 'none',
-    fontWeight: '500',
-  },
-
-  // Submit Button
-  submitButton: {
+  applyButton: {
+    display: 'inline-block',
     backgroundColor: '#0077CC',
     color: '#fff',
-    border: 'none',
-    padding: '12px 28px',
-    fontSize: '16px',
+    padding: '10px 18px',
+    fontSize: '15px',
     fontWeight: '600',
     borderRadius: '4px',
-    cursor: 'pointer',
+    textDecoration: 'none',
     transition: 'background-color 0.2s ease',
-  },
-  formSuccessMessage: {
-    fontSize: '15px',
-    color: '#1a7f37',
-    marginBottom: '14px',
-  },
-  formErrorMessage: {
-    fontSize: '15px',
-    color: '#c00',
-    marginBottom: '14px',
   },
 };
