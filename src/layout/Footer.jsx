@@ -180,6 +180,9 @@ export default function Footer() {
             <Link className="hhpFooterLink" href="/medical-disclaimer">
               Medical Disclaimer
             </Link>
+            <Link className="hhpFooterLink" href="/how-to-help/volunteer-with-us">
+              Volunteer With Us
+            </Link>
             <Link className="hhpFooterLink" href="/how-to-help/intern">
               Intern With Us
             </Link>
