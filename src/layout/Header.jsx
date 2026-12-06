@@ -5,6 +5,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
+import UserAvatar from "../components/UserAvatar";
+import { fullName } from "../utils/userName";
+import UserMenu from "./UserMenu";
 import "./Header.css";
 
 export default function Header() {
@@ -45,12 +48,6 @@ export default function Header() {
     } catch (error) {
       console.error("Logout failed:", error);
     }
-  };
-
-  const getUserDisplayName = () => {
-    if (currentUser?.displayName) return currentUser.displayName.split(" ")[0];
-    if (currentUser?.email) return currentUser.email.split("@")[0];
-    return "User";
   };
 
 return (
@@ -209,15 +206,7 @@ return (
           </Link>
 
           {currentUser ? (
-            <div className="user-menu dropdown hhp-desktop-only">
-              <span className="btn btn-secondary user-btn">{getUserDisplayName()} ▾</span>
-              <div className="dropdown-menu user-dropdown">
-                <span className="user-email">{currentUser.email}</span>
-                <button onClick={handleLogout} className="logout-btn">
-                  LOG OUT
-                </button>
-              </div>
-            </div>
+            <UserMenu user={currentUser} onLogout={handleLogout} />
           ) : (
             <Link href="/login" className="btn btn-secondary join-btn hhp-desktop-only">
               JOIN US / LOG IN
@@ -500,9 +489,14 @@ return (
             </Link>
 
             {currentUser ? (
-              <button className="hhp-mobile-btn hhp-mobile-btn--danger" type="button" onClick={handleLogout}>
-                LOG OUT
-              </button>
+              <>
+                <Link href="/profile" className="hhp-mobile-btn hhp-mobile-btn--outline" onClick={closeMobile}>
+                  MY PROFILE
+                </Link>
+                <button className="hhp-mobile-btn hhp-mobile-btn--danger" type="button" onClick={handleLogout}>
+                  LOG OUT
+                </button>
+              </>
             ) : (
               <Link href="/login" className="hhp-mobile-btn hhp-mobile-btn--outline" onClick={closeMobile}>
                 JOIN US / LOG IN
@@ -511,8 +505,14 @@ return (
           </div>
 
           {currentUser && (
-            <div className="hhp-mobile-email">
-              Signed in as <span>{currentUser.email}</span>
+            <div className="hhp-mobile-user">
+              <UserAvatar user={currentUser} size={40} />
+              <div className="hhp-mobile-user-text">
+                <span className="hhp-mobile-user-name">{fullName(currentUser)}</span>
+                {currentUser.displayName && (
+                  <span className="hhp-mobile-user-email">{currentUser.email}</span>
+                )}
+              </div>
             </div>
           )}
         </div>

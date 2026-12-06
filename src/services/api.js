@@ -13,11 +13,13 @@ export class ApiError extends Error {
 }
 
 async function request(path, { token, ...options } = {}) {
+  // For FormData (file uploads) the browser sets the multipart Content-Type.
+  const isForm = typeof FormData !== "undefined" && options.body instanceof FormData;
   const response = await fetch(`${API_URL}${path}`, {
     ...options,
     headers: {
       Accept: "application/json",
-      "Content-Type": "application/json",
+      ...(isForm ? {} : { "Content-Type": "application/json" }),
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...options.headers,
     },
@@ -67,6 +69,13 @@ export const api = {
     body: JSON.stringify(data),
   }),
   getPublishedStories: (options) => request("/stories", options),
+
+  // My Profile photo: multipart upload with field "photo"; returns { photo_url }.
+  uploadProfilePhoto: (token, file) => {
+    const body = new FormData();
+    body.append("photo", file);
+    return request("/profile/photo", { method: "POST", token, body });
+  },
 
   // Admin endpoints. `token` is the signed-in user's Firebase ID token; the
   // backend decides whether that user is an admin (401/403 otherwise).

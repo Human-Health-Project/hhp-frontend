@@ -1,0 +1,318 @@
+/* My Profile page (Figma "Profile" flow) */
+
+.hhp-profile-page {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 40px 20px 64px;
+}
+
+.hhp-profile-card {
+  background: #f6f7f9;
+  border-radius: 10px;
+  padding: 20px 18px 24px;
+}
+
+.hhp-profile-title {
+  margin: 0 0 16px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #111;
+}
+
+.hhp-profile-panel {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 18px 18px 24px;
+}
+
+/* Photo box */
+.hhp-profile-photo {
+  position: relative;
+  display: block;
+  width: 120px;
+  height: 120px;
+  margin: 0 0 14px;
+  padding: 0;
+  border: 1px solid #d6d9de;
+  border-radius: 8px;
+  background: #e5e7eb;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.hhp-profile-photo.is-static {
+  cursor: default;
+}
+
+.hhp-profile-photo:focus-visible {
+  outline: 2px solid #065399;
+  outline-offset: 2px;
+}
+
+.hhp-profile-photoText {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  font-size: 13px;
+  color: #333;
+  text-align: center;
+}
+
+.hhp-profile-photoText.is-hover {
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.hhp-profile-photo:hover .is-hover,
+.hhp-profile-photo:focus-visible .is-hover {
+  opacity: 1;
+}
+
+/* Messages */
+.hhp-profile-messages {
+  display: grid;
+  gap: 8px;
+  max-width: 385px;
+  margin-bottom: 14px;
+}
+
+.hhp-profile-messages:empty {
+  margin-bottom: 0;
+}
+
+.hhp-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-left: 4px solid #065399;
+  border-radius: 4px;
+  background: #cfe0f3;
+  font-size: 14px;
+  font-weight: 600;
+  color: #111;
+}
+
+.hhp-status-icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  color: #065399;
+}
+
+.hhp-status--error {
+  border-left-color: #c62828;
+  background: #fdecea;
+}
+
+.hhp-status--error .hhp-status-icon {
+  color: #c62828;
+}
+
+.hhp-status-link {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: #065399;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Form */
+.hhp-profile-form {
+  display: grid;
+  gap: 14px;
+  max-width: 385px;
+}
+
+.hhp-profile-field {
+  display: grid;
+  gap: 6px;
+}
+
+.hhp-profile-label {
+  font-size: 14px;
+  color: #222;
+}
+
+.hhp-profile-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border: 1px solid #8a8f98;
+  border-radius: 4px;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  color: #111;
+}
+
+.hhp-profile-input::placeholder {
+  color: #9aa0a6;
+}
+
+.hhp-profile-input:focus {
+  outline: 2px solid #065399;
+  outline-offset: 1px;
+  border-color: #065399;
+}
+
+.hhp-profile-input[aria-invalid="true"] {
+  border-color: #c62828;
+}
+
+.hhp-profile-input[readonly] {
+  background: #f3f4f6;
+  color: #555;
+}
+
+.hhp-profile-passwordWrap {
+  position: relative;
+}
+
+.hhp-profile-passwordWrap .hhp-profile-input {
+  padding-right: 46px;
+}
+
+.hhp-profile-eye {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: #555;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.hhp-profile-eye svg {
+  width: 18px;
+  height: 18px;
+}
+
+.hhp-profile-eye:focus-visible {
+  outline: 2px solid #065399;
+}
+
+.hhp-profile-note {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 4px;
+  background: #f6f7f9;
+  font-size: 14px;
+  color: #444;
+}
+
+.hhp-profile-save {
+  justify-self: start;
+  margin-top: 6px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 4px;
+  background: #065399;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.hhp-profile-save:hover:not(:disabled) {
+  background: #043c70;
+}
+
+/* Greyed out until something on the page has changed */
+.hhp-profile-save:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.hhp-profile-save[aria-busy="true"] {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* Shown while checking whether someone is signed in */
+.hhp-require-auth {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 60px 20px;
+  color: #555;
+}
+
+/* Photo upload popup */
+.hhp-photo-dialog {
+  width: min(390px, calc(100vw - 32px));
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.hhp-photo-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.hhp-photo-inner {
+  padding: 12px;
+}
+
+.hhp-photo-drop {
+  padding: 28px 16px;
+  border: 2px dashed #c9ced6;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.hhp-photo-drop.is-dragging {
+  border-color: #065399;
+  background: #f2f6ff;
+}
+
+.hhp-photo-icon {
+  width: 40px;
+  height: 40px;
+  color: #065399;
+}
+
+.hhp-photo-title {
+  margin: 8px 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #111;
+}
+
+.hhp-photo-browse {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: #1a73e8;
+  cursor: pointer;
+}
+
+.hhp-photo-browse:hover,
+.hhp-photo-browse:focus-visible {
+  text-decoration: underline;
+}
+
+.hhp-photo-hint {
+  margin: 0;
+  font-size: 12px;
+  color: #888;
+}
