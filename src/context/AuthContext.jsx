@@ -126,6 +126,18 @@ export function AuthProvider({ children }) {
     return sendPasswordResetEmail(auth, email);
   }
 
+  // After a profile change (name, photo, email), reload the user so the header
+  // and other components show the new details, and send the backend a fresh
+  // token that carries them. A backend failure doesn't undo the change.
+  const [, setUserVersion] = useState(0);
+  const refreshUser = useCallback(async () => {
+    const user = auth.currentUser;
+    if (!user) return;
+    await user.reload();
+    setUserVersion((version) => version + 1);
+    await establishBackendSession(user, true).catch(() => undefined);
+  }, [establishBackendSession]);
+
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       try {
@@ -167,6 +179,7 @@ export function AuthProvider({ children }) {
     signInWithApple,
     signInWithMicrosoft,
     resetPassword,
+    refreshUser,
   };
 
   return (

@@ -3,7 +3,7 @@
 // src/layout/Footer.jsx
 import Link from "next/link";
 import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts";
-import { FaFacebookF, FaLinkedinIn, FaInstagram } from "react-icons/fa";
+import { FaFacebookF, FaLinkedinIn, FaInstagram, FaYoutube } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import "./Footer.css";
 
@@ -157,6 +157,17 @@ export default function Footer() {
             >
               <FaLinkedinIn />
             </a>
+
+            <a
+              href="https://www.youtube.com/channel/UCWkqwuQ8ei8aG0e_MSQMn5w"
+              target="_blank"
+              rel="noreferrer"
+              className="hhpSocialBtn hhpSocialYt"
+              title="YouTube"
+              aria-label="YouTube"
+            >
+              <FaYoutube />
+            </a>
           </div>
 
           <h3 className="hhpFooterHeading hhpQuickLinksTitle">Quick Links</h3>
@@ -179,6 +190,9 @@ export default function Footer() {
             </Link>
             <Link className="hhpFooterLink" href="/medical-disclaimer">
               Medical Disclaimer
+            </Link>
+            <Link className="hhpFooterLink" href="/how-to-help/volunteer-with-us">
+              Volunteer With Us
             </Link>
             <Link className="hhpFooterLink" href="/how-to-help/intern">
               Intern With Us

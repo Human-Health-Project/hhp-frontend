@@ -180,41 +180,89 @@
   background: #043c70;
 }
 
-.user-dropdown {
+/* "Jessica D." keeps its case, unlike the other header buttons */
+.user-btn.btn {
+  text-transform: none;
+}
+
+.user-btn:focus-visible {
+  outline: 2px solid #065399;
+  outline-offset: 2px;
+}
+
+/* Signed-in menu: photo, name, email, My Profile, Log Out */
+.user-panel {
+  position: absolute;
+  top: calc(100% + 8px);
   right: 0;
-  left: auto;
-  min-width: 200px;
-  padding: 12px 0;
+  z-index: 2000;
+  width: 240px;
+  padding: 6px 0;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
 }
 
-.user-email {
-  display: block;
-  padding: 8px 16px 12px;
-  font-size: 13px;
-  color: #666;
+.user-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px 12px;
   border-bottom: 1px solid #eee;
-  margin-bottom: 8px;
-  word-break: break-all;
 }
 
-.logout-btn {
-  display: block;
-  width: calc(100% - 32px);
-  margin: 0 16px;
-  padding: 10px 16px;
+.user-panel-who {
+  min-width: 0;
+}
+
+.user-panel-name {
+  margin: 0;
   font-size: 14px;
-  font-weight: 500;
-  text-transform: uppercase;
-  color: #dc2626;
-  background: #fee2e2;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  text-align: center;
+  font-weight: 700;
+  color: #111;
+  overflow-wrap: anywhere;
 }
 
-.logout-btn:hover {
-  background: #fecaca;
+.user-panel-email {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #777;
+  overflow-wrap: anywhere;
+}
+
+.user-panel-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 14px;
+  border: none;
+  border-bottom: 1px solid #eee;
+  background: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #111;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.user-panel-item:last-child {
+  border-bottom: none;
+}
+
+.user-panel-item svg {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: #065399;
+}
+
+.user-panel-item:hover,
+.user-panel-item:focus-visible {
+  background: #f2f4f7;
 }
 
 /* ===== Nested dropdown support (2nd/3rd level) ===== */
@@ -472,16 +520,30 @@
     background: #fecaca;
   }
 
-  .hhp-mobile-email {
-    margin-top: 10px;
-    font-size: 13px;
-    color: #666;
-    word-break: break-all;
+  .hhp-mobile-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
   }
 
-  .hhp-mobile-email span {
+  .hhp-mobile-user-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .hhp-mobile-user-name {
+    font-size: 14px;
+    font-weight: 700;
     color: #000;
-    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .hhp-mobile-user-email {
+    font-size: 13px;
+    color: #666;
+    overflow-wrap: anywhere;
   }
    .hhp-topbar {
     padding: 12px 14px;

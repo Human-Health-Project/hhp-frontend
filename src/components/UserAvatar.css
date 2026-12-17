@@ -1,0 +1,22 @@
+.hhp-avatar {
+  display: inline-block;
+  flex-shrink: 0;
+  object-fit: cover;
+  background: #e5e7eb;
+  overflow: hidden;
+}
+
+.hhp-avatar--circle {
+  border-radius: 50%;
+}
+
+.hhp-avatar--square {
+  border-radius: 8px;
+}
+
+.hhp-avatar--empty svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: #c4c8ce;
+}

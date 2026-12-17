@@ -224,6 +224,9 @@
 .hhpSocialIn {
   background: #0a66c2;
 }
+.hhpSocialYt {
+  background: #ff0000;
+}
 
 /* Quick Links */
 .hhpQuickLinksTitle {
@@ -277,5 +280,12 @@
   .hhpDonutBox {
     width: 280px;
     height: 220px;
+  }
+}
+
+/* Five 44px social icons need 284px with the 16px gap; tighten on small phones so they fit (360px wide and up) */
+@media (max-width: 400px) {
+  .hhpSocialRow {
+    gap: 10px;
   }
 }
