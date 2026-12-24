@@ -23,16 +23,16 @@ Two kinds of tests run on every pull request into `staging` (Frontend CI). A fai
 | --- | --- |
 | `npm test` | Component tests: Vitest + React Testing Library in jsdom. Fast, no browser. |
 | `npm run test:watch` | The same, re-running as you edit. |
-| `npm run test:e2e` | Browser smoke tests: Playwright (Chromium) against the static export in `out/`. Run `npm run build` first. |
+| `npm run test:e2e` | Browser tests: Playwright (Chromium) against the static export in `out/`. Run `npm run build` first. |
 
 First time running the browser tests on your machine: `npx playwright install chromium`.
 
 **Where tests go**
 - Component tests sit next to the component they test, named `<Component>.test.jsx` (for example `src/views/Intern.test.jsx`).
-- Browser tests go in `e2e/`, named `<area>.spec.js`. Import `test`, `expect` and `mockApi` from `e2e/fixtures.js`, not from `@playwright/test`.
-- Shared test setup is in `tests/setup.js`.
+- Browser tests go in `tests/`, named `<area>.spec.js`. Import `test`, `expect` and `mockApi` from `tests/fixtures.js`, not from `@playwright/test`.
+- Component test setup (mocks shared by every component test) is in `vitest.setup.js`.
 
 **Rules**
-- Tests never call the real Laravel API, Firebase or Stripe. In component tests, mock `@/services/api` with `vi.mock` (see `src/views/StopType2Diabetes.test.jsx`); an unmocked `fetch` fails the test. In browser tests, `e2e/fixtures.js` answers every request outside the local server with an empty response; use `mockApi(page, "/contact", { status, body })` to give an API call a reply and record what the page sent.
+- Tests never call the real Laravel API, Firebase or Stripe. In component tests, mock `@/services/api` with `vi.mock` (see `src/views/StopType2Diabetes.test.jsx`); an unmocked `fetch` fails the test. In browser tests, `tests/fixtures.js` answers every request outside the local server with an empty response; use `mockApi(page, "/contact", { status, body })` to give an API call a reply and record what the page sent.
 - Test what a visitor sees and does (labels, roles, link targets), not class names or internal state.
 - When you change a page, add or update a test for it.

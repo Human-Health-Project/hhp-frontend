@@ -9,7 +9,7 @@ export default defineConfig({
   },
   test: {
     environment: "jsdom",
-    setupFiles: ["./tests/setup.js"],
+    setupFiles: ["./vitest.setup.js"],
     include: ["src/**/*.test.{js,jsx}"],
     css: false,
     restoreMocks: true,
