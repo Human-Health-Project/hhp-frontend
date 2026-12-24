@@ -43,6 +43,7 @@
     "globals": "^16.4.0",
     "jsdom": "^31.3.0",
     "postcss": "^8.5.6",
+    "serve": "^14.2.8",
     "tailwindcss": "^4.1.17",
     "vitest": "^5.1.2"
   }

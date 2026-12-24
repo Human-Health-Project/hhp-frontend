@@ -16,9 +16,9 @@ export default defineConfig({
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   // Serves the static export, so run `npm run build` first.
   webServer: {
-    command: "node scripts/serve-out.mjs",
+    command: `npx serve out --listen ${PORT} --no-clipboard --no-port-switching`,
     url: `http://127.0.0.1:${PORT}`,
-    env: { PORT: String(PORT) },
+    env: { NO_UPDATE_CHECK: "1" },
     reuseExistingServer: !process.env.CI,
   },
 });
